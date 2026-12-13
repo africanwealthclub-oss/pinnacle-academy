@@ -1,7 +1,201 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pinnacle Academy Admin</title>
-<style>*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#f7f2e9;color:#122a43}.side{position:fixed;left:0;top:0;bottom:0;width:240px;background:#122a43;color:#fff;padding:24px}.side img{width:170px;background:#fff;padding:8px;border-radius:4px}.side a{display:block;color:#fff;text-decoration:none;padding:13px 4px;font-weight:700}main{margin-left:240px;padding:36px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.card{background:#fff;border-top:5px solid #bf9b4f;padding:24px;border-radius:4px}.tabs{display:none}
-@media(max-width:760px){.side{display:none}main{margin:0;padding:22px 18px 92px}.grid{grid-template-columns:1fr}.tabs{display:flex;position:fixed;left:0;right:0;bottom:0;background:#122a43;justify-content:space-around;padding:10px 4px}.tabs a{color:#fff;text-decoration:none;font-size:12px;text-align:center;font-weight:700}.tabs span{display:block;font-size:19px}}</style></head>
-<body><aside class="side"><img src="../public/logo/pinnacle-academy-horizontal.png" alt="Pinnacle Academy"><a href="#">Overview</a><a href="#">Enquiries</a><a href="#">Services</a><a href="#">Testimonials</a><a href="../">View Website</a></aside>
-<main><h1>Admin Overview</h1><p>Preview dashboard. Real enquiries and content controls connect after launch setup.</p>
-<div class="grid"><div class="card"><h2>Enquiries</h2><p>WhatsApp enquiries will be tracked here.</p></div><div class="card"><h2>Services</h2><p>6 services listed on the website.</p></div><div class="card"><h2>Content</h2><p>Sample testimonials and placeholder contact details to replace.</p></div></div></main>
-<nav class="tabs"><a href="#"><span>⌂</span>Overview</a><a href="#"><span>✉</span>Enquiries</a><a href="#"><span>▦</span>Services</a><a href="#"><span>•••</span>More</a></nav></body></html>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pinnacle Academy Admin Dashboard</title><link rel="icon" href="../public/logo/favicon-32x32.png">
+<style>
+:root{--navy:#122a43;--navy2:#0d2036;--gold:#bf9b4f;--goldsoft:#f3ead7;--cream:#f7f2e9;--muted:#5b6b7d;--line:#e5dcc8;--wa:#25d366;--green:#128c4a;--red:#d64545}
+*{box-sizing:border-box}html,body{overflow-x:hidden}body{margin:0;font-family:Inter,system-ui,Arial,sans-serif;background:var(--cream);color:var(--navy)}
+.ic{width:21px;height:21px;flex:none}button{font:inherit;cursor:pointer}
+/* sidebar */
+.side{position:fixed;left:0;top:0;bottom:0;width:264px;background:var(--navy);color:#fff;padding:22px 18px;display:flex;flex-direction:column;z-index:40}
+.brand{background:#fff;border-radius:14px;padding:14px 12px 8px;text-align:center}
+.brand img.mainlogo{width:150px;height:auto;margin:auto}
+.brand p{margin:4px 0 6px;font-size:11px;font-weight:800;letter-spacing:1.6px;color:#9a7a33}
+.side nav{display:grid;gap:6px;margin-top:22px}
+.navbtn{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:transparent;border:0;color:#dbe4ee;padding:13px 14px;border-radius:11px;font-weight:700}
+.navbtn:hover{background:rgba(255,255,255,.08);color:#fff}.navbtn.active{background:var(--gold);color:var(--navy)}
+.badge{margin-left:auto;background:var(--red);color:#fff;font-size:11px;border-radius:999px;padding:2px 8px}
+.sidefoot{margin-top:auto;display:grid;gap:10px}
+.viewsite{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:800;border:1px solid rgba(255,255,255,.35);padding:12px 14px;border-radius:11px}
+.admincard{display:flex;gap:11px;align-items:center;background:rgba(255,255,255,.08);border-radius:12px;padding:11px}
+.admincard img{width:42px;height:42px;object-fit:contain;background:#fff;border-radius:50%;padding:5px}
+.admincard b{display:block;font-size:14px}.admincard small{color:#b9c8da}
+/* main */
+main{margin-left:264px;padding:26px 32px 110px;max-width:1400px}
+.topbar{display:flex;align-items:center;gap:16px;justify-content:space-between;margin-bottom:22px}
+.topbar h1{margin:0;font-size:30px;letter-spacing:-.4px}.topbar p{margin:3px 0 0;color:var(--muted)}
+.tools{display:flex;gap:10px;align-items:center}
+.search{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:10px 15px;color:var(--muted)}
+.search input{border:0;outline:0;font:inherit;width:150px;background:transparent}
+.iconbtn{position:relative;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#fff;border:1px solid var(--line);color:var(--navy)}
+.iconbtn i{position:absolute;top:8px;right:9px;width:9px;height:9px;background:var(--red);border-radius:50%}
+.mobilebrand{display:none}
+section.page{display:none}section.page.active{display:block}
+.sample{display:inline-block;background:var(--goldsoft);color:#7a5c1e;border:1px solid var(--gold);font-size:11px;font-weight:900;letter-spacing:1px;padding:3px 10px;border-radius:999px;vertical-align:middle}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.stat{background:#fff;border:1px solid var(--line);border-top:5px solid var(--gold);border-radius:14px;padding:20px;box-shadow:0 8px 22px rgba(18,42,67,.06)}
+.stat .ib{display:grid;place-items:center;width:50px;height:50px;border-radius:13px;background:var(--navy);color:var(--gold);margin-bottom:12px}
+.stat b{font-size:30px;display:block;line-height:1}.stat span{color:var(--muted);font-weight:700;font-size:14px}
+.stat em{display:block;font-style:normal;color:var(--green);font-weight:800;font-size:13px;margin-top:7px}
+.cols{display:grid;grid-template-columns:1.7fr 1fr;gap:16px;margin-top:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px;box-shadow:0 8px 22px rgba(18,42,67,.05)}
+.card h2{margin:0 0 4px;font-size:19px;display:flex;align-items:center;gap:9px}.card h2 .ic{color:#9a7a33}
+.card .sub{color:var(--muted);margin:0 0 16px;font-size:14px}
+.bars{display:flex;align-items:flex-end;gap:14px;height:170px;border-bottom:2px solid var(--line);padding-top:10px}
+.barwrap{flex:1;display:flex;flex-direction:column;align-items:center;gap:8px;height:100%;justify-content:flex-end}
+.bar{width:100%;max-width:44px;background:var(--navy);border-radius:8px 8px 0 0;position:relative}
+.bar.gold{background:var(--gold)}.barwrap small{color:var(--muted);font-weight:700}
+.donutrow{display:flex;gap:18px;align-items:center}
+.donut{width:132px;height:132px;border-radius:50%;background:conic-gradient(var(--gold) 0 46%,var(--navy) 46% 78%,#d8c491 78% 100%);display:grid;place-items:center;flex:none}
+.donut div{width:82px;height:82px;background:#fff;border-radius:50%;display:grid;place-items:center;text-align:center;font-weight:900;line-height:1.15}
+.legend{list-style:none;padding:0;margin:0;display:grid;gap:10px;font-weight:700;font-size:14px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:8px}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:12px 10px;border-bottom:1px solid #eee3cd;vertical-align:middle}
+th{color:var(--muted);font-size:12px;letter-spacing:1px;text-transform:uppercase}
+.pill{display:inline-block;padding:4px 11px;border-radius:999px;font-size:12px;font-weight:900}
+.pill.new{background:#e2f4e8;color:var(--green)}.pill.wait{background:var(--goldsoft);color:#7a5c1e}.pill.done{background:#e4ebf3;color:var(--navy)}
+.avatar{display:inline-grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--navy);color:var(--gold);font-weight:900;margin-right:9px;vertical-align:middle}
+.task{display:flex;gap:12px;align-items:flex-start;padding:13px 0;border-bottom:1px solid #eee3cd}.task:last-child{border:0}
+.task .ib{display:grid;place-items:center;width:40px;height:40px;border-radius:11px;background:var(--goldsoft);color:#9a7a33;flex:none}
+.task b{display:block}.task small{color:var(--muted)}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.svc .ib{display:grid;place-items:center;width:52px;height:52px;border-radius:14px;background:var(--gold);color:var(--navy);margin-bottom:12px}
+.svc p{color:var(--muted)}
+.msgrow{display:flex;gap:13px;padding:15px 0;border-bottom:1px solid #eee3cd}.msgrow:last-child{border:0}
+.msgrow p{margin:2px 0;color:var(--muted);font-size:14px}.msgrow time{margin-left:auto;color:var(--muted);font-size:12px;white-space:nowrap}
+form.settings{display:grid;grid-template-columns:1fr 1fr;gap:16px}label{font-weight:800;font-size:14px;display:grid;gap:7px}
+input,textarea,select{font:inherit;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:#fff;width:100%}
+.full{grid-column:1/-1}.save{background:var(--navy);color:#fff;border:0;border-radius:999px;padding:14px 28px;font-weight:900}
+.logoset{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}
+.logobox{border:1px solid var(--line);border-radius:12px;padding:16px;text-align:center;background:#fff}
+.logobox.dark{background:var(--navy);color:#fff}.logobox img{height:92px;width:auto;max-width:100%;object-fit:contain;margin:auto}
+.logobox small{display:block;margin-top:9px;color:var(--muted);font-weight:700}.logobox.dark small{color:#b9c8da}
+/* whatsapp float */
+.wa-float{position:fixed;right:22px;bottom:24px;z-index:90;display:flex;align-items:center;gap:11px;text-decoration:none}
+.wa-label{background:#fff;color:var(--navy);font-weight:800;font-size:14px;padding:10px 16px;border-radius:999px;box-shadow:0 10px 26px rgba(18,42,67,.25);border:1px solid var(--line)}
+.wa-btn{position:relative;display:grid;place-items:center;width:62px;height:62px;border-radius:50%;background:var(--wa);color:#fff;box-shadow:0 12px 30px rgba(18,140,74,.45)}
+.wa-btn:before{content:"";position:absolute;inset:-7px;border-radius:50%;border:3px solid rgba(37,211,102,.45);animation:pulse 2s ease-out infinite}
+@keyframes pulse{0%{transform:scale(.85);opacity:1}100%{transform:scale(1.18);opacity:0}}
+.wa-btn svg{width:33px;height:33px}.wa-dot{position:absolute;top:2px;right:2px;width:15px;height:15px;background:var(--red);border:3px solid #fff;border-radius:50%}
+/* mobile tabs + sheet */
+.tabs,.sheet,.scrim{display:none}
+@media(max-width:900px){.stats{grid-template-columns:repeat(2,1fr)}.cols,.grid3{grid-template-columns:1fr}}
+@media(max-width:760px){
+ .side{display:none}main{margin:0;padding:18px 16px 190px}
+ .mobilebrand{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin-bottom:16px}
+ .mobilebrand img.logo{height:52px;width:auto}.mobilebrand img.icon{height:44px;width:auto;margin-left:auto}
+ .mobilebrand b{display:block;line-height:1.2}.mobilebrand small{color:#9a7a33;font-weight:800;letter-spacing:1px;font-size:10px}
+ .topbar h1{font-size:24px}.search{display:none}
+ .stats{grid-template-columns:repeat(2,1fr);gap:11px}.stat{padding:15px}.stat b{font-size:24px}
+ .tablewrap{overflow-x:auto}table{min-width:560px}
+ form.settings,.logoset{grid-template-columns:1fr}
+ .wa-float{right:16px;bottom:96px}.wa-label{display:none}.wa-btn{width:58px;height:58px}
+ .tabs{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:80;background:var(--navy);padding:8px 6px calc(8px + env(safe-area-inset-bottom));box-shadow:0 -8px 24px rgba(18,42,67,.25)}
+ .tab{flex:1;background:transparent;border:0;color:#b9c8da;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;font-weight:800;padding:7px 2px;border-radius:10px}
+ .tab.active{color:var(--gold);background:rgba(255,255,255,.08)}
+ .scrim{position:fixed;inset:0;background:rgba(13,32,54,.55);z-index:85}
+ .scrim.open{display:block}
+ .sheet{position:fixed;left:0;right:0;bottom:0;z-index:86;background:#fff;border-radius:20px 20px 0 0;padding:14px 18px calc(18px + env(safe-area-inset-bottom));transform:translateY(105%);transition:transform .25s ease}
+ .sheet.open{display:block;transform:none}
+ .sheet .grab{width:46px;height:5px;border-radius:99px;background:var(--line);margin:0 auto 14px}
+ .sheet h3{margin:0 0 10px}.sheet .navbtn{color:var(--navy)}.sheet .navbtn.active{background:var(--gold)}
+ .sheet a.viewsite{color:var(--navy);border-color:var(--line);margin-top:8px}
+}
+</style></head><body>
+<aside class="side">
+ <div class="brand"><img class="mainlogo" src="../public/logo/pinnacle-academy-primary-transparent.png" alt="Pinnacle Academy transparent logo"><p>ADMIN DASHBOARD</p></div>
+ <nav><button class="navbtn active" data-go="overview"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg><span>Overview</span></button><button class="navbtn" data-go="enquiries"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5.1 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.5-6.9A2 2 0 0 0 16.7 4H7.3a2 2 0 0 0-1.8 1.1z"/></svg><span>Enquiries</span><b class=badge>3</b></button><button class="navbtn" data-go="students"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg><span>Students</span></button><button class="navbtn" data-go="services"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg><span>Services</span></button><button class="navbtn" data-go="messages"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8z"/></svg><span>Messages</span></button><button class="navbtn" data-go="settings"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.2 4.2l2.8 2.8M17 17l2.8 2.8M1 12h4M19 12h4M4.2 19.8 7 17M17 7l2.8-2.8"/></svg><span>Settings</span></button></nav>
+ <div class="sidefoot">
+  <a class="viewsite" href="../"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span>View Website</span></a>
+  <div class="admincard"><img src="../public/logo/pinnacle-academy-icon-only.png" alt="Pinnacle Academy icon"><div><b>Admin</b><small>Pinnacle Academy</small></div></div>
+ </div>
+</aside>
+<main>
+ <div class="mobilebrand"><img class="logo" src="../public/logo/pinnacle-academy-horizontal.png" alt="Pinnacle Academy"><div><b>Pinnacle Academy</b><small>ADMIN DASHBOARD</small></div><img class="icon" src="../public/logo/pinnacle-academy-icon-only.png" alt=""></div>
+ <div class="topbar"><div><h1 id="pagetitle">Overview</h1><p>Welcome back. Here is what is happening at Pinnacle Academy. <span class="sample">SAMPLE DATA</span></p></div>
+ <div class="tools"><label class="search"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><input placeholder="Search..."></label><button class="iconbtn" aria-label="Notifications"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/></svg><i></i></button></div></div>
+
+ <section class="page active" id="page-overview">
+  <div class="stats">
+   <div class="stat"><span class="ib"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5.1 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.5-6.9A2 2 0 0 0 16.7 4H7.3a2 2 0 0 0-1.8 1.1z"/></svg></span><b>24</b><span>New Enquiries</span><em>Sample this month</em></div>
+   <div class="stat"><span class="ib"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg></span><b>58</b><span>Students Guided</span><em>Sample total</em></div>
+   <div class="stat"><span class="ib"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span><b>9</b><span>Consultations Booked</span><em>Sample this week</em></div>
+   <div class="stat"><span class="ib"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.5 13 17 22l-5-3-5 3 1.5-9"/></svg></span><b>17</b><span>Offers Received</span><em>Sample total</em></div>
+  </div>
+  <div class="cols">
+   <div class="card"><h2><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15l4-6 4 3 5-8"/></svg> Enquiries by Month</h2><p class="sub">Sample enquiry trend, replaced with real data after launch.</p>
+    <div class="bars"><div class="barwrap"><div class="bar" style="height:38%"></div><small>Jul</small></div><div class="barwrap"><div class="bar" style="height:52%"></div><small>Aug</small></div><div class="barwrap"><div class="bar" style="height:45%"></div><small>Sep</small></div><div class="barwrap"><div class="bar" style="height:66%"></div><small>Oct</small></div><div class="barwrap"><div class="bar" style="height:58%"></div><small>Nov</small></div><div class="barwrap"><div class="bar gold" style="height:86%"></div><small>Dec</small></div></div></div>
+   <div class="card"><h2><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></svg> Top Destinations</h2><p class="sub">Sample student interest.</p>
+    <div class="donutrow"><div class="donut"><div>58<br><small>students</small></div></div>
+    <ul class="legend"><li><i style="background:var(--gold)"></i>United Kingdom 46%</li><li><i style="background:var(--navy)"></i>Canada 32%</li><li><i style="background:#d8c491"></i>Other 22%</li></ul></div></div>
+  </div>
+  <div class="cols">
+   <div class="card"><h2><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5.1 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.5-6.9A2 2 0 0 0 16.7 4H7.3a2 2 0 0 0-1.8 1.1z"/></svg> Recent Enquiries</h2><p class="sub">Latest sample enquiries to follow up.</p><div class="tablewrap"><table>
+    <tr><th>Student</th><th>Service</th><th>Status</th></tr>
+    <tr><td><span class="avatar">A</span>Sample Student A</td><td>Study Abroad</td><td><span class="pill new">New</span></td></tr>
+    <tr><td><span class="avatar">B</span>Sample Student B</td><td>Scholarships</td><td><span class="pill wait">In Progress</span></td></tr>
+    <tr><td><span class="avatar">C</span>Sample Student C</td><td>Visa Guidance</td><td><span class="pill done">Completed</span></td></tr>
+   </table></div></div>
+   <div class="card"><h2><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Tasks Today</h2><p class="sub">Sample admin checklist.</p>
+    <div class="task"><span class="ib"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></span><div><b>Reply to new WhatsApp enquiries</b><small>Placeholder number to replace</small></div></div>
+    <div class="task"><span class="ib"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h6"/></svg></span><div><b>Review student documents</b><small>Sample task</small></div></div>
+    <div class="task"><span class="ib"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21 7 14.2 2 9.3l6.9-1z"/></svg></span><div><b>Update testimonials</b><small>Replace sample reviews</small></div></div>
+   </div>
+  </div>
+ </section>
+
+ <section class="page" id="page-enquiries"><div class="card"><h2><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5.1 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.5-6.9A2 2 0 0 0 16.7 4H7.3a2 2 0 0 0-1.8 1.1z"/></svg> Enquiries</h2><p class="sub">All sample enquiries. Real WhatsApp and form enquiries connect after launch.</p>
+  <div class="tablewrap"><table><tr><th>Student</th><th>Interest</th><th>Source</th><th>Date</th><th>Status</th></tr>
+  <tr><td><span class="avatar">A</span>Sample Student A</td><td>Study Abroad</td><td>WhatsApp</td><td>Sample</td><td><span class="pill new">New</span></td></tr><tr><td><span class="avatar">B</span>Sample Student B</td><td>Scholarships</td><td>WhatsApp</td><td>Sample</td><td><span class="pill wait">In Progress</span></td></tr><tr><td><span class="avatar">C</span>Sample Student C</td><td>Admissions</td><td>WhatsApp</td><td>Sample</td><td><span class="pill new">New</span></td></tr><tr><td><span class="avatar">D</span>Sample Student D</td><td>Visa Guidance</td><td>WhatsApp</td><td>Sample</td><td><span class="pill done">Completed</span></td></tr><tr><td><span class="avatar">E</span>Sample Student E</td><td>Test Preparation</td><td>WhatsApp</td><td>Sample</td><td><span class="pill wait">In Progress</span></td></tr>
+  </table></div></div></section>
+
+ <section class="page" id="page-students"><div class="card"><h2><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg> Students</h2><p class="sub">Sample student journey tracking.</p>
+  <div class="tablewrap"><table><tr><th>Student</th><th>Destination</th><th>Stage</th><th>Progress</th></tr>
+  <tr><td><span class="avatar">A</span>Sample Student A</td><td>United Kingdom</td><td>Application</td><td><span class="pill wait">60%</span></td></tr><tr><td><span class="avatar">B</span>Sample Student B</td><td>Canada</td><td>Documents</td><td><span class="pill wait">40%</span></td></tr><tr><td><span class="avatar">C</span>Sample Student C</td><td>United Kingdom</td><td>Offer Received</td><td><span class="pill wait">85%</span></td></tr><tr><td><span class="avatar">D</span>Sample Student D</td><td>Australia</td><td>Visa Stage</td><td><span class="pill wait">95%</span></td></tr>
+  </table></div></div></section>
+
+ <section class="page" id="page-services"><div class="grid3">
+  <div class="card svc"><span class="ib"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></svg></span><h2>Study Abroad Guidance</h2><p>Country, course and university matching for each student.</p><span class="pill done">Live on website</span></div><div class="card svc"><span class="ib"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h6"/></svg></span><h2>Admissions Support</h2><p>Applications, statements and document preparation.</p><span class="pill done">Live on website</span></div><div class="card svc"><span class="ib"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.5 13 17 22l-5-3-5 3 1.5-9"/></svg></span><h2>Scholarship Guidance</h2><p>Funding search and strong scholarship applications.</p><span class="pill done">Live on website</span></div><div class="card svc"><span class="ib"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><h2>Visa Guidance</h2><p>Clear visa document checklists and preparation.</p><span class="pill done">Live on website</span></div><div class="card svc"><span class="ib"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span><h2>Test Preparation</h2><p>IELTS and entrance test planning support.</p><span class="pill done">Live on website</span></div><div class="card svc"><span class="ib"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15l4-6 4 3 5-8"/></svg></span><h2>Career Counselling</h2><p>Course choices linked to future career goals.</p><span class="pill done">Live on website</span></div>
+ </div></section>
+
+ <section class="page" id="page-messages"><div class="card"><h2><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8z"/></svg> Messages</h2><p class="sub">Sample message inbox. WhatsApp number is a placeholder.</p>
+  <div class="msgrow"><span class="avatar">A</span><div><b>Sample Student A</b><p>Hello, I would like a free consultation about studying in the UK.</p></div><time>Sample</time></div><div class="msgrow"><span class="avatar">B</span><div><b>Sample Student B</b><p>Please can you help me check scholarship options?</p></div><time>Sample</time></div><div class="msgrow"><span class="avatar">C</span><div><b>Sample Student C</b><p>Thank you, I have sent my documents for review.</p></div><time>Sample</time></div>
+ </div></section>
+
+ <section class="page" id="page-settings"><div class="card"><h2><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.2 4.2l2.8 2.8M17 17l2.8 2.8M1 12h4M19 12h4M4.2 19.8 7 17M17 7l2.8-2.8"/></svg> Settings</h2><p class="sub">Placeholder details to replace with real Pinnacle Academy information.</p>
+  <form class="settings" onsubmit="event.preventDefault();this.querySelector('.save').textContent='Saved (sample)';">
+   <label>Business Name<input value="Pinnacle Academy"></label>
+   <label>WhatsApp Number<input value="+233 00 000 0000 (placeholder)"></label>
+   <label>Email<input value="info@example.com (placeholder)"></label>
+   <label>Location<input value="Ghana (placeholder)"></label>
+   <label class="full">Tagline<input value="Reaching the Peak of Academic Excellence"></label>
+   <div class="full"><button class="save" type="submit">Save Settings</button></div>
+  </form>
+  <div class="logoset">
+   <div class="logobox"><img src="../public/logo/pinnacle-academy-primary-transparent.png" alt="Transparent primary logo"><small>Primary transparent logo</small></div>
+   <div class="logobox"><img src="../public/logo/pinnacle-academy-icon-only.png" alt="Transparent icon logo"><small>Icon only transparent</small></div>
+   <div class="logobox dark"><img src="../public/logo/pinnacle-academy-white.png" alt="White transparent logo"><small>White transparent logo</small></div>
+  </div></div></section>
+</main>
+
+<a class="wa-float" href="https://wa.me/233000000000?text=Hello%20Pinnacle%20Academy" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+ <span class="wa-label">Chat with us</span>
+ <span class="wa-btn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.187 1.871.115.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.622 0 5.122 1.017 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.883 0 017.683 2.928h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg><span class="wa-dot"></span></span>
+</a>
+
+<div class="scrim" id="scrim"></div>
+<div class="sheet" id="sheet"><div class="grab"></div><h3>More</h3>
+ <button class="navbtn" data-go="messages"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8z"/></svg><span>Messages</span></button>
+ <button class="navbtn" data-go="settings"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.2 4.2l2.8 2.8M17 17l2.8 2.8M1 12h4M19 12h4M4.2 19.8 7 17M17 7l2.8-2.8"/></svg><span>Settings</span></button>
+ <a class="viewsite" href="../"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span>View Website</span></a>
+</div>
+<nav class="tabs"><button class="tab active" data-go="overview"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg><span>Overview</span></button><button class="tab" data-go="enquiries"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5.1 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.5-6.9A2 2 0 0 0 16.7 4H7.3a2 2 0 0 0-1.8 1.1z"/></svg><span>Enquiries</span></button><button class="tab" data-go="students"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg><span>Students</span></button><button class="tab" data-go="services"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg><span>Services</span></button><button class="tab" id="morebtn"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg><span>More</span></button></nav>
+<script>
+const titles={overview:'Overview',enquiries:'Enquiries',students:'Students',services:'Services',messages:'Messages',settings:'Settings'};
+function go(k){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id==='page-'+k));
+document.querySelectorAll('[data-go]').forEach(b=>b.classList.toggle('active',b.dataset.go===k));
+document.getElementById('pagetitle').textContent=titles[k]||'Overview';
+document.getElementById('sheet').classList.remove('open');document.getElementById('scrim').classList.remove('open');
+window.scrollTo({top:0,behavior:'smooth'});}
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.go)));
+document.getElementById('morebtn').addEventListener('click',()=>{document.getElementById('sheet').classList.add('open');document.getElementById('scrim').classList.add('open');});
+document.getElementById('scrim').addEventListener('click',()=>{document.getElementById('sheet').classList.remove('open');document.getElementById('scrim').classList.remove('open');});
+</script></body></html>
